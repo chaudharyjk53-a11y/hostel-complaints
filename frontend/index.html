@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hostel Complaint System</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#1f5f5b">
+  <link rel="icon" href="icons/icon-192.png">
+</head>
+<body>
+
+  <div class="auth panel">
+
+    <!-- left side: welcome text -->
+    <div class="auth-side">
+      <h2>Hostel &amp; Mess<br>Complaints</h2>
+      <p>Report a problem and follow it until it is fixed.</p>
+      <ul>
+        <li>File a complaint in seconds</li>
+        <li>AI picks the category and priority</li>
+        <li>Track the status until it is resolved</li>
+      </ul>
+    </div>
+
+    <!-- right side: login / sign up form -->
+    <div class="auth-form">
+      <h1>Hostel Complaint System</h1>
+      <p class="hint">Login to register or check your complaints</p>
+
+      <!-- login / signup buttons -->
+      <div class="tabs">
+        <button id="tab-login" class="active">Login</button>
+        <button id="tab-register">Sign up</button>
+      </div>
+
+      <!-- only shown on sign up -->
+      <div id="register-fields" hidden>
+        <label for="name">Name</label>
+        <input type="text" id="name">
+
+        <label for="block">Hostel block</label>
+        <input type="text" id="block" placeholder="A, B, C...">
+
+        <label for="room">Room no.</label>
+        <input type="text" id="room">
+      </div>
+
+      <label for="email">Email</label>
+      <input type="email" id="email">
+
+      <label for="password">Password</label>
+      <input type="password" id="password">
+
+      <button id="submit" class="full">Login</button>
+
+      <!-- error message comes here -->
+      <p id="msg" class="msg"></p>
+
+    </div>
+
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>

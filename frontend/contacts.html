@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hostel Help and Contacts</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#1f5f5b">
+  <link rel="icon" href="icons/icon-192.png">
+</head>
+<body>
+
+  <!-- navbar -->
+  <div class="topbar">
+    <h1>Hostel Help &amp; Contacts</h1>
+    <div class="nav">
+      <a href="index.html" id="backLink" class="navlink">Back</a>
+    </div>
+  </div>
+
+  <div class="wrap">
+
+    <!-- heading -->
+    <div class="panel intro">
+      <h2>Hostel Duty Chart - Session 2026-27</h2>
+      <p>Find the right person for your problem and call them directly.</p>
+      <p class="hint">Please call only for hostel work and during the duty time shown.</p>
+    </div>
+
+    <!-- medical emergency (js fills this) -->
+    <div class="emergency">
+      <h3>Medical emergency?</h3>
+      <p class="hint">Call the ambulance driver on duty or the Health Centre.</p>
+      <div id="emergencyList" class="emergency-list"></div>
+    </div>
+
+    <!-- who to call -->
+    <div class="panel" style="margin-bottom: 20px;">
+      <h3>Who should I call?</h3>
+      <p class="hint">Tap a problem to see the right people.</p>
+      <div class="guide">
+        <button onclick="guideClick('plumber')">No water, leaking tap, blocked drain<b>Plumber</b></button>
+        <button onclick="guideClick('electrician')">Light, fan, socket or switch not working<b>Electrician</b></button>
+        <button onclick="guideClick('carpenter')">Broken door, window, bed or cupboard<b>Carpenter</b></button>
+        <button onclick="guideClick('ro')">Drinking water or RO not working<b>RO Operator</b></button>
+        <button onclick="guideClick('generator')">Power cut or generator problem<b>Generator Operator</b></button>
+        <button onclick="guideClick('supervisor')">Not sure who to call<b>Supervisor (Ajay Mishra)</b></button>
+      </div>
+      <p class="hint" style="margin-top: 12px;">Problem not solved? <a href="student.html">File a complaint</a> so the warden can track it.</p>
+    </div>
+
+    <!-- search and filters -->
+    <input type="text" id="search" placeholder="Search by name or post...">
+    <div class="chips" id="chips"></div>
+    <p class="hint" id="count"></p>
+
+    <!-- all staff (js fills this) -->
+    <div class="staff-grid" id="staffList"></div>
+
+    <p class="sign">Prof. H.V. Singh<br>Dean of Student Welfare</p>
+
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/contacts.js"></script>
+</body>
+</html>

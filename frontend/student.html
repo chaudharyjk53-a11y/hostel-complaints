@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Dashboard</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#1f5f5b">
+  <link rel="icon" href="icons/icon-192.png">
+</head>
+<body>
+
+  <!-- navbar -->
+  <div class="topbar">
+    <h1 id="hello">Student Dashboard</h1>
+    <div class="nav">
+      <a href="contacts.html" class="navlink">Help &amp; Contacts</a>
+      <button onclick="logout()">Logout</button>
+    </div>
+  </div>
+
+  <div class="wrap grid">
+
+    <!-- welcome banner -->
+    <div class="hero">
+      <h2>Facing a problem in the hostel or mess?</h2>
+      <p>Tell us below. It is sorted by category and priority, and you can track it until it is fixed.</p>
+    </div>
+
+    <!-- announcements from the warden (js fills this) -->
+    <div class="panel announce-panel" id="announceBox" hidden>
+      <h3>Announcements</h3>
+      <div id="announceList"></div>
+    </div>
+
+    <!-- left side: complaint form -->
+    <div class="panel">
+      <h2>Add Complaint</h2>
+
+      <label for="description">Problem</label>
+      <textarea id="description" placeholder="Write your problem here..."></textarea>
+
+      <label for="category">Category</label>
+      <select id="category">
+        <option value="">Auto detect</option>
+        <option>Mess Food</option>
+        <option>Water</option>
+        <option>Electricity</option>
+        <option>Cleanliness</option>
+        <option>WiFi</option>
+        <option>Maintenance</option>
+        <option>Other</option>
+      </select>
+      <p class="hint">If you choose auto detect, category and priority are set by AI.</p>
+
+      <label for="photo">Photo (optional)</label>
+      <input type="file" id="photo" accept="image/*">
+      <img id="preview" class="preview" alt="Your photo" hidden>
+
+      <button id="send" class="full">Submit</button>
+      <p id="msg" class="msg"></p>
+    </div>
+
+    <!-- right side: my complaints (added using js) -->
+    <div>
+      <div id="list"></div>
+    </div>
+
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/student.js"></script>
+</body>
+</html>

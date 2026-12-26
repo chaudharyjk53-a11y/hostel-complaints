@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Warden Dashboard</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#1f5f5b">
+  <link rel="icon" href="icons/icon-192.png">
+</head>
+<body>
+
+  <!-- navbar -->
+  <div class="topbar">
+    <h1>Warden Dashboard</h1>
+    <button onclick="logout()">Logout</button>
+  </div>
+
+  <div class="wrap">
+
+    <!-- welcome banner -->
+    <div class="hero">
+      <h2>Complaints at a glance</h2>
+      <p>See what needs attention, update the status, and keep students informed.</p>
+    </div>
+
+    <!-- total, pending, resolved boxes (js fills this) -->
+    <div class="stats" id="stats"></div>
+
+    <!-- charts -->
+    <div class="charts">
+      <div class="panel">
+        <h3>Category wise</h3>
+        <div class="chart-box">
+          <canvas id="catChart"></canvas>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>Status wise</h3>
+        <div class="chart-box">
+          <canvas id="statusChart"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- weekly summary -->
+    <div class="panel" style="margin-bottom: 20px;">
+      <h3>Weekly Summary</h3>
+      <button id="sumBtn" class="ghost">Generate Summary</button>
+      <p id="summary" class="summary"></p>
+    </div>
+
+    <!-- announcements for students -->
+    <div class="panel" style="margin-bottom: 20px;">
+      <h3>Announcements</h3>
+      <label for="annTitle">Title</label>
+      <input type="text" id="annTitle" placeholder="e.g. Water supply off 2 to 4 PM">
+
+      <label for="annBody">Message</label>
+      <textarea id="annBody" placeholder="Write the notice for students..."></textarea>
+
+      <label class="check"><input type="checkbox" id="annImportant"> Mark as important</label>
+
+      <button id="annBtn" class="full">Post announcement</button>
+      <p id="annMsg" class="msg"></p>
+      <div id="annList"></div>
+    </div>
+
+    <!-- search and filters -->
+    <div class="filters">
+      <input type="text" id="q" placeholder="Search by name, room, problem...">
+
+      <select id="fStatus">
+        <option value="">All status</option>
+        <option>Pending</option>
+        <option>In Progress</option>
+        <option>Resolved</option>
+      </select>
+
+      <select id="fCat">
+        <option value="">All categories</option>
+        <option>Mess Food</option>
+        <option>Water</option>
+        <option>Electricity</option>
+        <option>Cleanliness</option>
+        <option>WiFi</option>
+        <option>Maintenance</option>
+        <option>Other</option>
+      </select>
+    </div>
+
+    <!-- all complaints (js fills this) -->
+    <div id="list"></div>
+
+  </div>
+
+  <!-- chart.js for the graphs -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
