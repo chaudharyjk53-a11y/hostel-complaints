@@ -1,68 +1,62 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Hostel Complaint System</title>
-  <link rel="stylesheet" href="css/style.css">
-  <link rel="manifest" href="manifest.json">
-  <meta name="theme-color" content="#1f5f5b">
-  <link rel="icon" href="icons/icon-192.png">
-</head>
-<body>
-
-  <div class="auth panel">
-
-    <!-- left side: welcome text -->
-    <div class="auth-side">
-      <h2>Hostel &amp; Mess<br>Complaints</h2>
-      <p>Report a problem and follow it until it is fixed.</p>
-      <ul>
-        <li>File a complaint in seconds</li>
-        <li>AI picks the category and priority</li>
-        <li>Track the status until it is resolved</li>
-      </ul>
-    </div>
-
-    <!-- right side: login / sign up form -->
+<!-- right side: login / sign up form -->
     <div class="auth-form">
       <h1>Hostel Complaint System</h1>
       <p class="hint">Login to register or check your complaints</p>
 
-      <!-- login / signup buttons -->
-      <div class="tabs">
-        <button id="tab-login" class="active">Login</button>
-        <button id="tab-register">Sign up</button>
+      <!-- normal login / signup view -->
+      <div id="auth-main">
+        <!-- login / signup buttons -->
+        <div class="tabs">
+          <button id="tab-login" class="active">Login</button>
+          <button id="tab-register">Sign up</button>
+        </div>
+
+        <!-- only shown on sign up -->
+        <div id="register-fields" hidden>
+          <label for="name">Name</label>
+          <input type="text" id="name">
+
+          <label for="block">Hostel block</label>
+          <input type="text" id="block" placeholder="A, B, C...">
+
+          <label for="room">Room no.</label>
+          <input type="text" id="room">
+        </div>
+
+        <label for="email">Email</label>
+        <input type="email" id="email">
+
+        <label for="password">Password</label>
+        <input type="password" id="password">
+
+        <button id="submit" class="full">Login</button>
+
+        <p style="text-align: right; margin-top: 10px;">
+          <a href="#" id="forgot-link" style="color: #1f5f5b; font-size: 0.9rem;">Forgot password?</a>
+        </p>
       </div>
 
-      <!-- only shown on sign up -->
-      <div id="register-fields" hidden>
-        <label for="name">Name</label>
-        <input type="text" id="name">
+      <!-- forgot password view (hidden by default) -->
+      <div id="forgot-section" hidden>
+        <label for="reset-email">Registered Email</label>
+        <input type="email" id="reset-email" placeholder="Enter your email">
+        <button id="send-otp-btn" class="full">Send OTP</button>
 
-        <label for="block">Hostel block</label>
-        <input type="text" id="block" placeholder="A, B, C...">
+        <div id="otp-fields" hidden style="margin-top: 12px;">
+          <label for="reset-otp">6-Digit OTP</label>
+          <input type="text" id="reset-otp" placeholder="Enter OTP from email">
 
-        <label for="room">Room no.</label>
-        <input type="text" id="room">
+          <label for="reset-new-password">New Password</label>
+          <input type="password" id="reset-new-password" placeholder="At least 6 characters">
+
+          <button id="reset-submit-btn" class="full">Reset Password</button>
+        </div>
+
+        <p style="text-align: center; margin-top: 12px;">
+          <a href="#" id="back-to-login" style="color: #1f5f5b; font-size: 0.9rem;">Back to Login</a>
+        </p>
       </div>
 
-      <label for="email">Email</label>
-      <input type="email" id="email">
-
-      <label for="password">Password</label>
-      <input type="password" id="password">
-
-      <button id="submit" class="full">Login</button>
-
-      <!-- error message comes here -->
+      <!-- error / success message comes here -->
       <p id="msg" class="msg"></p>
-
     </div>
-
-  </div>
-
-  <script src="js/api.js"></script>
-  <script src="js/auth.js"></script>
-</body>
-</html>
