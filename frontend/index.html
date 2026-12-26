@@ -1,4 +1,30 @@
-<!-- right side: login / sign up form -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hostel Complaint System</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#1f5f5b">
+  <link rel="icon" href="icons/icon-192.png">
+</head>
+<body>
+
+  <div class="auth panel">
+
+    <!-- left side: welcome text -->
+    <div class="auth-side">
+      <h2>Hostel &amp; Mess<br>Complaints</h2>
+      <p>Report a problem and follow it until it is fixed.</p>
+      <ul>
+        <li>File a complaint in seconds</li>
+        <li>AI picks the category and priority</li>
+        <li>Track the status until it is resolved</li>
+      </ul>
+    </div>
+
+    <!-- right side: login / sign up form -->
     <div class="auth-form">
       <h1>Hostel Complaint System</h1>
       <p class="hint">Login to register or check your complaints</p>
@@ -60,3 +86,10 @@
       <!-- error / success message comes here -->
       <p id="msg" class="msg"></p>
     </div>
+
+  </div>
+
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>
